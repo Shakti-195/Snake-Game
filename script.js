@@ -1,7 +1,8 @@
 // Adding sound effects
-const eatSound = new Audio('eat.mp3');
-const gameOverSound = new Audio('gameover.mp3');
-const backgroundMusic = new Audio('background.mp3');
+const eatSound = new Audio("sounds/eat.mp3");
+const gameOverSound = new Audio("sounds/gameover.mp3");
+const bgSound = new Audio("sounds/background.mp3");
+
 backgroundMusic.loop = true; // Loop the background music
 
 const canvas = document.getElementById("gameCanvas");
