@@ -1,22 +1,58 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Snake Game</title>
-    <link rel="stylesheet" href="styles.css">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Snake Evolution - Light</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-    <div class="game-container">
-        <canvas id="gameCanvas" width="400" height="400"></canvas>
+    <div class="score-container">
+        <div class="score-display">
+            <h1 id="score">Score: 0</h1>
+            <h1 id="level">Level: 1</h1>
+        </div>
+        <button id="pauseButton" title="Pause/Play (ESC)">||</button>
+        <div class="score-display">
+            <h2 id="highScore">High Score: 0</h2>
+        </div>
     </div>
-    <h1 id="score">Score: 0</h1>
-    <h2 id="highScore">High Score: 0</h2>
-    
-    <!-- Game Over Message -->
-    <h1 id="gameOverMessage" style="display: none; color: red;position: absolute;font-size: 4.3rem;">Game Over!</h1>
 
-    <script src="script.js" defer></script>
+    <div class="game-wrapper">
+        <div class="game-container">
+            <canvas id="gameCanvas"></canvas>
+            <div id="startScreen" class="game-screen">
+                <h1>Snake Evolution</h1>
+                <div class="game-modes">
+                    <input type="radio" id="modeClassic" name="gameMode" value="classic" checked>
+                    <label for="modeClassic">Classic</label>
+                    <input type="radio" id="modeZen" name="gameMode" value="zen">
+                    <label for="modeZen">Zen</label>
+                </div>
+                <button id="startButton">Start Game</button>
+            </div>
+            <div id="pauseScreen" class="game-screen" style="display: none;">
+                <h1>Paused</h1>
+                <p>Press Play or ESC to Resume</p>
+            </div>
+            <div id="gameOverScreen" class="game-screen" style="display: none;">
+                <h1>Game Over!</h1>
+                <p id="finalScore"></p>
+                <button id="restartButton">Restart</button>
+            </div>
+        </div>
+    </div>
 
+    <div class="touch-controls">
+        <button id="up" class="control-btn">▲</button>
+        <button id="left" class="control-btn">◄</button>
+        <button id="right" class="control-btn">►</button>
+        <button id="down" class="control-btn">▼</button>
+    </div>
+
+    <script src="script.js"></script>
 </body>
 </html>

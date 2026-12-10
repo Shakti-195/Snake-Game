@@ -1,27 +1,258 @@
-/* styles.css */
+/* 🎮 Snake Evolution - Light Theme */
 
+:root {
+    --bg-color: #f8f9fa;
+    --canvas-bg: #e9ecef;
+    --border-color: #007bff;
+    --primary-text: #212529;
+    --snake-head: #28a745;
+    --snake-tail: #20c997;
+    --obstacle-color: #6c757d;
+    --food-apple: #dc3545;
+    --food-cherry: #e83e8c;
+    --food-star: #ffc107;
+}
+
+/* 🧩 Base Layout */
 body {
+    background-color: var(--bg-color);
     display: flex;
-    justify-content: center;
-    align-items: center;
     flex-direction: column;
-    background-color: #333;
-    color: white;
-    font-family: Arial, sans-serif;
-    margin: 0;
+    align-items: center;
+    justify-content: center;
     height: 100vh;
+    margin: 0;
+    padding: 10px;
+    font-family: 'Press Start 2P', cursive;
+    color: var(--primary-text);
+    transition: background-color 0.5s ease, color 0.5s ease;
+    overflow: hidden;
+}
+
+/* 🧮 Score & Controls Section */
+.score-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 90vw;
+    max-width: 500px;
+    margin-bottom: 20px;
+    font-size: clamp(0.7rem, 3vw, 1rem);
+}
+
+.score-display {
+    text-align: center;
+}
+
+#score, #highScore, #level {
+    margin: 5px;
+    color: var(--primary-text);
+}
+
+#highScore {
+    text-align: right;
+}
+
+/* ⏸ Pause Button */
+#pauseButton {
+    font-family: 'Press Start 2P', cursive;
+    background-color: var(--border-color);
+    color: white;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+#pauseButton:hover {
+    transform: scale(1.1);
+    background-color: #0056b3;
+}
+
+/* 🕹 Game Area */
+.game-wrapper {
+    width: 90vw;
+    max-width: 500px;
+    aspect-ratio: 1 / 1;
 }
 
 .game-container {
-    margin-top: 50px;
+    position: relative;
+    width: 100%;
+    height: 100%;
 }
 
 canvas {
-    background-color: #000;
-    border: 2px solid #fff;
+    background-color: var(--canvas-bg);
+    border: 3px solid var(--border-color);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    border-radius: 5px;
+    width: 100%;
+    height: 100%;
 }
 
-#score {
+/* 🎬 Screens (Start / Pause / Game Over) */
+.game-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(5px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--primary-text);
+    z-index: 10;
+}
+
+#gameOverScreen.active {
+    animation: shake 0.5s;
+}
+
+@keyframes shake {
+    10%, 90% { transform: translate3d(-1px, 0, 0); }
+    20%, 80% { transform: translate3d(2px, 0, 0); }
+    30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+    40%, 60% { transform: translate3d(4px, 0, 0); }
+}
+
+/* 🏁 Text & Buttons */
+.game-screen h1 {
+    font-size: clamp(1.8rem, 10vw, 2.5rem);
+    color: var(--snake-head);
+}
+
+.game-screen button {
+    font-family: 'Press Start 2P', cursive;
+    background: var(--snake-head);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: clamp(0.8rem, 4vw, 1rem);
+    cursor: pointer;
+    border-radius: 5px;
     margin-top: 20px;
-    font-size: 24px;
+    transition: transform 0.2s ease, background-color 0.3s;
+}
+
+.game-screen button:hover {
+    transform: scale(1.05);
+    background-color: #1f8b3b;
+}
+
+/* 🎯 Game Mode Selector */
+.game-modes {
+    display: flex;
+    margin: 20px 0;
+}
+
+.game-modes input[type="radio"] {
+    opacity: 0;
+    position: fixed;
+    width: 0;
+}
+
+.game-modes label {
+    display: inline-block;
+    background-color: #e9ecef;
+    padding: 10px 15px;
+    font-size: clamp(0.6rem, 2.5vw, 0.8rem);
+    border: 2px solid #ced4da;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.game-modes input[type="radio"]:checked + label {
+    background-color: var(--border-color);
+    color: white;
+    border-color: var(--border-color);
+}
+
+.game-modes label:first-of-type {
+    border-top-left-radius: 5px;
+    border-bottom-left-radius: 5px;
+}
+
+.game-modes label:last-of-type {
+    border-top-right-radius: 5px;
+    border-bottom-right-radius: 5px;
+}
+
+/* 📱 Touch Controls */
+.touch-controls {
+    margin-top: 20px;
+    display: grid;
+    grid-template-areas:
+        ". up ."
+        "left . right"
+        ". down .";
+    gap: 10px;
+}
+
+.control-btn {
+    width: 60px;
+    height: 60px;
+    background: rgba(0, 123, 255, 0.1);
+    border: 2px solid var(--border-color);
+    color: var(--border-color);
+    font-size: 2rem;
+    border-radius: 10px;
+    user-select: none;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.control-btn:active {
+    transform: scale(0.9);
+    background: rgba(0, 123, 255, 0.2);
+}
+
+#up { grid-area: up; }
+#left { grid-area: left; }
+#right { grid-area: right; }
+#down { grid-area: down; }
+
+@media (min-width: 768px) {
+    .touch-controls { display: none; }
+}
+
+/* 🌙 DARK MODE THEME */
+body.dark {
+    --bg-color: #121212;
+    --canvas-bg: #1e1e1e;
+    --border-color: #00b4d8;
+    --primary-text: #f8f9fa;
+    --snake-head: #00ff88;
+    --snake-tail: #00bfa6;
+    --obstacle-color: #495057;
+    --food-apple: #ff4d6d;
+    --food-cherry: #ff7ab8;
+    --food-star: #f7d047;
+    background-color: var(--bg-color);
+    color: var(--primary-text);
+}
+
+/* 🌓 Theme Toggle Button */
+#themeToggle {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 1.2rem;
+    background: var(--border-color);
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+#themeToggle:hover {
+    transform: scale(1.1);
 }
